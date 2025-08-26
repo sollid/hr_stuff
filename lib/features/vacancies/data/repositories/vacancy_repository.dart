@@ -1,4 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/services/firestore_service.dart';
@@ -6,9 +5,7 @@ import '../../../../core/services/logger_service.dart';
 import '../../../../shared/models/vacancy.dart';
 
 class VacancyRepository {
-  final FirestoreService _firestoreService;
-
-  VacancyRepository(this._firestoreService);
+  VacancyRepository();
 
   // Create vacancy
   Future<void> createVacancy(Vacancy vacancy) async {
@@ -252,6 +249,5 @@ class VacancyRepository {
 
 // Provider for vacancy repository
 final vacancyRepositoryProvider = Provider<VacancyRepository>((ref) {
-  final firestoreService = ref.watch(firestoreServiceProvider);
-  return VacancyRepository(firestoreService);
+  return VacancyRepository();
 });

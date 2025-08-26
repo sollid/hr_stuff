@@ -37,7 +37,7 @@ class VacancyNotifier extends StateNotifier<VacancyState> {
     state = state.copyWith(isLoading: true, error: null);
 
     try {
-      final vacancies = await _repository.getVacanciesByOrg(_orgId!);
+      final vacancies = await _repository.getVacanciesByOrg(_orgId);
       state = state.copyWith(
         vacancies: vacancies,
         isLoading: false,
@@ -65,7 +65,7 @@ class VacancyNotifier extends StateNotifier<VacancyState> {
     try {
       final vacancy = Vacancy(
         id: const Uuid().v4(),
-        orgId: _orgId!,
+        orgId: _orgId,
         title: title,
         createdBy: createdBy,
         locale: locale,
