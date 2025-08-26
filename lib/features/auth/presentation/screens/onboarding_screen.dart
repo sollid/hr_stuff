@@ -15,11 +15,7 @@ class OnboardingScreen extends ConsumerWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              Icons.rocket_launch,
-              size: 80,
-              color: Colors.blue,
-            ),
+            Icon(Icons.rocket_launch, size: 80, color: Colors.blue),
             SizedBox(height: 16),
             Text(
               'Onboarding Screen',

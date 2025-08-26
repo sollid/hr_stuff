@@ -20,7 +20,7 @@ import '../../features/auth/presentation/providers/auth_provider.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   final authState = ref.watch(authProvider);
-  
+
   return GoRouter(
     initialLocation: '/',
     redirect: (context, state) {
@@ -28,44 +28,38 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       final isOnboarding = authState.needsOnboarding;
       final isAuthRoute = state.matchedLocation == '/auth';
       final isOnboardingRoute = state.matchedLocation == '/onboarding';
-      
+
       // Handle authentication flow
       if (!isAuthenticated && !isAuthRoute) {
         return '/auth';
       }
-      
+
       if (isAuthenticated && isAuthRoute) {
         return isOnboarding ? '/onboarding' : '/';
       }
-      
+
       // Handle onboarding flow
       if (isAuthenticated && isOnboarding && !isOnboardingRoute) {
         return '/onboarding';
       }
-      
+
       if (isAuthenticated && !isOnboarding && isOnboardingRoute) {
         return '/';
       }
-      
+
       return null;
     },
     routes: [
       // Auth routes
-      GoRoute(
-        path: '/auth',
-        builder: (context, state) => const AuthScreen(),
-      ),
+      GoRoute(path: '/auth', builder: (context, state) => const AuthScreen()),
       GoRoute(
         path: '/onboarding',
         builder: (context, state) => const OnboardingScreen(),
       ),
-      
+
       // Main app routes
-      GoRoute(
-        path: '/',
-        builder: (context, state) => const DashboardScreen(),
-      ),
-      
+      GoRoute(path: '/', builder: (context, state) => const DashboardScreen()),
+
       // Vacancies routes
       GoRoute(
         path: '/vacancies',
@@ -77,27 +71,29 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: ':id',
-            builder: (context, state) => VacancyDetailScreen(
-              vacancyId: state.pathParameters['id']!,
-            ),
+            builder:
+                (context, state) =>
+                    VacancyDetailScreen(vacancyId: state.pathParameters['id']!),
             routes: [
               GoRoute(
                 path: 'edit',
-                builder: (context, state) => VacancyEditorScreen(
-                  vacancyId: state.pathParameters['id']!,
-                ),
+                builder:
+                    (context, state) => VacancyEditorScreen(
+                      vacancyId: state.pathParameters['id']!,
+                    ),
               ),
               GoRoute(
                 path: 'candidates',
-                builder: (context, state) => CandidatePipelineScreen(
-                  vacancyId: state.pathParameters['id']!,
-                ),
+                builder:
+                    (context, state) => CandidatePipelineScreen(
+                      vacancyId: state.pathParameters['id']!,
+                    ),
               ),
             ],
           ),
         ],
       ),
-      
+
       // Candidates routes
       GoRoute(
         path: '/candidates',
@@ -105,13 +101,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         routes: [
           GoRoute(
             path: ':id',
-            builder: (context, state) => CandidateDetailScreen(
-              candidateId: state.pathParameters['id']!,
-            ),
+            builder:
+                (context, state) => CandidateDetailScreen(
+                  candidateId: state.pathParameters['id']!,
+                ),
           ),
         ],
       ),
-      
+
       // Interviews routes
       GoRoute(
         path: '/interviews',
@@ -119,13 +116,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         routes: [
           GoRoute(
             path: ':id',
-            builder: (context, state) => InterviewDetailScreen(
-              interviewId: state.pathParameters['id']!,
-            ),
+            builder:
+                (context, state) => InterviewDetailScreen(
+                  interviewId: state.pathParameters['id']!,
+                ),
           ),
         ],
       ),
-      
+
       // Offers routes
       GoRoute(
         path: '/offers',
@@ -133,42 +131,39 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         routes: [
           GoRoute(
             path: ':id',
-            builder: (context, state) => OfferDetailScreen(
-              offerId: state.pathParameters['id']!,
-            ),
+            builder:
+                (context, state) =>
+                    OfferDetailScreen(offerId: state.pathParameters['id']!),
           ),
         ],
       ),
     ],
-    
-    errorBuilder: (context, state) => Scaffold(
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Icon(
-              Icons.error_outline,
-              size: 64,
-              color: Colors.red,
+
+    errorBuilder:
+        (context, state) => Scaffold(
+          body: Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Icon(Icons.error_outline, size: 64, color: Colors.red),
+                const SizedBox(height: 16),
+                Text(
+                  'Page not found',
+                  style: Theme.of(context).textTheme.headlineSmall,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'The page "${state.matchedLocation}" could not be found.',
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+                const SizedBox(height: 16),
+                FilledButton(
+                  onPressed: () => context.go('/'),
+                  child: const Text('Go Home'),
+                ),
+              ],
             ),
-            const SizedBox(height: 16),
-            Text(
-              'Page not found',
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'The page "${state.matchedLocation}" could not be found.',
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
-            const SizedBox(height: 16),
-            FilledButton(
-              onPressed: () => context.go('/'),
-              child: const Text('Go Home'),
-            ),
-          ],
+          ),
         ),
-      ),
-    ),
   );
 });

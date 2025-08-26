@@ -17,7 +17,7 @@ void main() {
 
     // Verify that the app loads
     await tester.pumpAndSettle();
-    
+
     // The test should pass if no exceptions are thrown
   });
 }

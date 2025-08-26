@@ -2,7 +2,7 @@ import 'package:logger/logger.dart';
 
 class LoggerService {
   static Logger? _logger;
-  
+
   static Logger get instance {
     _logger ??= Logger(
       printer: PrettyPrinter(
@@ -16,28 +16,32 @@ class LoggerService {
     );
     return _logger!;
   }
-  
+
   static void init() {
     instance.i('LoggerService initialized');
   }
-  
+
   // Convenience methods
   static void debug(dynamic message, [dynamic error, StackTrace? stackTrace]) {
     instance.d(message, error: error, stackTrace: stackTrace);
   }
-  
+
   static void info(dynamic message, [dynamic error, StackTrace? stackTrace]) {
     instance.i(message, error: error, stackTrace: stackTrace);
   }
-  
-  static void warning(dynamic message, [dynamic error, StackTrace? stackTrace]) {
+
+  static void warning(
+    dynamic message, [
+    dynamic error,
+    StackTrace? stackTrace,
+  ]) {
     instance.w(message, error: error, stackTrace: stackTrace);
   }
-  
+
   static void error(dynamic message, [dynamic error, StackTrace? stackTrace]) {
     instance.e(message, error: error, stackTrace: stackTrace);
   }
-  
+
   // AI operations logging
   static void logAIOperation({
     required String operation,
@@ -64,14 +68,14 @@ class LoggerService {
       'success': success,
       if (error != null) 'error': error,
     };
-    
+
     if (success) {
       instance.i('AI Operation: $operation', error: logData);
     } else {
       instance.e('AI Operation Failed: $operation', error: logData);
     }
   }
-  
+
   // API operations logging
   static void logAPIOperation({
     required String api,
@@ -92,7 +96,7 @@ class LoggerService {
       'success': success,
       if (error != null) 'error': error,
     };
-    
+
     if (success) {
       instance.i('API Operation: $api $endpoint', error: logData);
     } else {

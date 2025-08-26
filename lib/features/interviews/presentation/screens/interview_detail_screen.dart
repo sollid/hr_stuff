@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class InterviewDetailScreen extends StatelessWidget {
   final String interviewId;
-  
+
   const InterviewDetailScreen({super.key, required this.interviewId});
 
   @override

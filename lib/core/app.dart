@@ -11,26 +11,26 @@ class GeminiHRApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(appRouterProvider);
     final themeMode = ref.watch(themeModeProvider);
-    
+
     return MaterialApp.router(
       title: 'Gemini HR Helper',
       debugShowCheckedModeBanner: false,
-      
+
       // Themes
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: themeMode,
-      
+
       // Routing
       routerConfig: router,
-      
+
       // Localization
       supportedLocales: const [
         Locale('ru', 'RU'),
-        Locale('uk', 'UA'), 
+        Locale('uk', 'UA'),
         Locale('en', 'US'),
       ],
-      
+
       // App metadata
       builder: (context, child) {
         return child!;

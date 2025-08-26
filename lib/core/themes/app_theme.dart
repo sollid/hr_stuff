@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class AppTheme {
   // Private constructor to prevent instantiation
   AppTheme._();
-  
+
   // Color schemes
   static const ColorScheme lightColorScheme = ColorScheme(
     brightness: Brightness.light,
@@ -34,7 +34,7 @@ class AppTheme {
     onInverseSurface: Color(0xFFF5F5F5),
     inversePrimary: Color(0xFF90CAF9),
   );
-  
+
   static const ColorScheme darkColorScheme = ColorScheme(
     brightness: Brightness.dark,
     primary: Color(0xFF90CAF9),
@@ -64,7 +64,7 @@ class AppTheme {
     onInverseSurface: Color(0xFF303030),
     inversePrimary: Color(0xFF2196F3),
   );
-  
+
   // Text themes
   static const TextTheme textTheme = TextTheme(
     displayLarge: TextStyle(
@@ -158,32 +158,29 @@ class AppTheme {
       height: 1.45,
     ),
   );
-  
+
   // Light theme
   static ThemeData lightTheme = ThemeData(
     colorScheme: lightColorScheme,
     textTheme: textTheme,
     useMaterial3: true,
-    
+
     // AppBar theme
     appBarTheme: const AppBarTheme(
       centerTitle: true,
       elevation: 0,
       scrolledUnderElevation: 1,
     ),
-    
+
     // Card theme
-    cardTheme: const CardTheme(
-      elevation: 1,
-      margin: EdgeInsets.all(8),
-    ),
-    
+    cardTheme: const CardTheme(elevation: 1, margin: EdgeInsets.all(8)),
+
     // Input decoration theme
     inputDecorationTheme: const InputDecorationTheme(
       border: OutlineInputBorder(),
       filled: true,
     ),
-    
+
     // Button themes
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
@@ -191,14 +188,14 @@ class AppTheme {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
     ),
-    
+
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
     ),
-    
+
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
@@ -206,32 +203,29 @@ class AppTheme {
       ),
     ),
   );
-  
+
   // Dark theme
   static ThemeData darkTheme = ThemeData(
     colorScheme: darkColorScheme,
     textTheme: textTheme,
     useMaterial3: true,
-    
+
     // AppBar theme
     appBarTheme: const AppBarTheme(
       centerTitle: true,
       elevation: 0,
       scrolledUnderElevation: 1,
     ),
-    
+
     // Card theme
-    cardTheme: const CardTheme(
-      elevation: 1,
-      margin: EdgeInsets.all(8),
-    ),
-    
+    cardTheme: const CardTheme(elevation: 1, margin: EdgeInsets.all(8)),
+
     // Input decoration theme
     inputDecorationTheme: const InputDecorationTheme(
       border: OutlineInputBorder(),
       filled: true,
     ),
-    
+
     // Button themes
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
@@ -239,14 +233,14 @@ class AppTheme {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
     ),
-    
+
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
     ),
-    
+
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),

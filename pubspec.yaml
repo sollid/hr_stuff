@@ -84,6 +84,9 @@ dependencies:
   # Development utilities
   flutter_dotenv: ^5.1.0
 
+  # UUID generation
+  uuid: ^4.5.1
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

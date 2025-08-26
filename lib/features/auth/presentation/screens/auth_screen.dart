@@ -10,7 +10,7 @@ class AuthScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final authState = ref.watch(authProvider);
-    
+
     return Scaffold(
       body: LoadingOverlay(
         isLoading: authState.isLoading,
@@ -42,7 +42,9 @@ class AuthScreen extends ConsumerWidget {
                     const SizedBox(height: 24),
                     Text(
                       'Gemini HR Helper',
-                      style: Theme.of(context).textTheme.headlineLarge?.copyWith(
+                      style: Theme.of(
+                        context,
+                      ).textTheme.headlineLarge?.copyWith(
                         fontWeight: FontWeight.bold,
                         color: Theme.of(context).colorScheme.primary,
                       ),
@@ -51,12 +53,14 @@ class AuthScreen extends ConsumerWidget {
                     Text(
                       'AI-powered HR automation platform',
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
+                        color: Theme.of(
+                          context,
+                        ).colorScheme.onSurface.withValues(alpha: 0.7),
                       ),
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 48),
-                    
+
                     // Features list
                     Card(
                       child: Padding(
@@ -72,7 +76,8 @@ class AuthScreen extends ConsumerWidget {
                             _FeatureItem(
                               icon: Icons.description_outlined,
                               title: 'AI Job Descriptions',
-                              subtitle: 'Generate and optimize vacancy descriptions',
+                              subtitle:
+                                  'Generate and optimize vacancy descriptions',
                             ),
                             _FeatureItem(
                               icon: Icons.quiz_outlined,
@@ -87,26 +92,32 @@ class AuthScreen extends ConsumerWidget {
                             _FeatureItem(
                               icon: Icons.integration_instructions_outlined,
                               title: 'Google Workspace',
-                              subtitle: 'Seamless integration with Drive, Docs, Forms',
+                              subtitle:
+                                  'Seamless integration with Drive, Docs, Forms',
                             ),
                           ],
                         ),
                       ),
                     ),
                     const SizedBox(height: 32),
-                    
+
                     // Sign in button
                     SizedBox(
                       width: double.infinity,
                       child: FilledButton.icon(
-                        onPressed: authState.isLoading 
-                            ? null 
-                            : () => ref.read(authProvider.notifier).signInWithGoogle(),
+                        onPressed:
+                            authState.isLoading
+                                ? null
+                                : () =>
+                                    ref
+                                        .read(authProvider.notifier)
+                                        .signInWithGoogle(),
                         icon: Image.asset(
                           'assets/images/google_logo.png',
                           height: 20,
-                          errorBuilder: (context, error, stackTrace) => 
-                              const Icon(Icons.login),
+                          errorBuilder:
+                              (context, error, stackTrace) =>
+                                  const Icon(Icons.login),
                         ),
                         label: const Text('Sign in with Google'),
                         style: FilledButton.styleFrom(
@@ -114,7 +125,7 @@ class AuthScreen extends ConsumerWidget {
                         ),
                       ),
                     ),
-                    
+
                     if (authState.error != null) ...[
                       const SizedBox(height: 16),
                       Card(
@@ -125,14 +136,20 @@ class AuthScreen extends ConsumerWidget {
                             children: [
                               Icon(
                                 Icons.error_outline,
-                                color: Theme.of(context).colorScheme.onErrorContainer,
+                                color:
+                                    Theme.of(
+                                      context,
+                                    ).colorScheme.onErrorContainer,
                               ),
                               const SizedBox(width: 8),
                               Expanded(
                                 child: Text(
                                   authState.error!,
                                   style: TextStyle(
-                                    color: Theme.of(context).colorScheme.onErrorContainer,
+                                    color:
+                                        Theme.of(
+                                          context,
+                                        ).colorScheme.onErrorContainer,
                                   ),
                                 ),
                               ),
@@ -141,14 +158,16 @@ class AuthScreen extends ConsumerWidget {
                         ),
                       ),
                     ],
-                    
+
                     const SizedBox(height: 32),
-                    
+
                     // Privacy note
                     Text(
                       'By signing in, you agree to our privacy policy and terms of service.',
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
+                        color: Theme.of(
+                          context,
+                        ).colorScheme.onSurface.withValues(alpha: 0.6),
                       ),
                       textAlign: TextAlign.center,
                     ),
@@ -180,24 +199,20 @@ class _FeatureItem extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 12),
       child: Row(
         children: [
-          Icon(
-            icon,
-            color: Theme.of(context).colorScheme.primary,
-          ),
+          Icon(icon, color: Theme.of(context).colorScheme.primary),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  title,
-                  style: Theme.of(context).textTheme.titleSmall,
-                ),
+                Text(title, style: Theme.of(context).textTheme.titleSmall),
                 Text(
                   subtitle,
-                                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
-                      ),
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: Theme.of(
+                      context,
+                    ).colorScheme.onSurface.withValues(alpha: 0.7),
+                  ),
                 ),
               ],
             ),

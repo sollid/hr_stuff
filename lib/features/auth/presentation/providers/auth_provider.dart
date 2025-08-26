@@ -19,14 +19,14 @@ class AuthState with _$AuthState {
 
 class AuthNotifier extends StateNotifier<AuthState> {
   final AuthRepository _authRepository;
-  
+
   AuthNotifier(this._authRepository) : super(const AuthState()) {
     _initialize();
   }
-  
+
   Future<void> _initialize() async {
     state = state.copyWith(isLoading: true);
-    
+
     try {
       final user = await _authRepository.getCurrentUser();
       if (user != null) {
@@ -41,20 +41,17 @@ class AuthNotifier extends StateNotifier<AuthState> {
         state = state.copyWith(isLoading: false);
       }
     } catch (e) {
-      state = state.copyWith(
-        error: e.toString(),
-        isLoading: false,
-      );
+      state = state.copyWith(error: e.toString(), isLoading: false);
     }
   }
-  
+
   Future<void> signInWithGoogle() async {
     state = state.copyWith(isLoading: true, error: null);
-    
+
     try {
       final user = await _authRepository.signInWithGoogle();
       final needsOnboarding = await _authRepository.needsOnboarding(user.id);
-      
+
       state = state.copyWith(
         isAuthenticated: true,
         user: user,
@@ -62,43 +59,31 @@ class AuthNotifier extends StateNotifier<AuthState> {
         isLoading: false,
       );
     } catch (e) {
-      state = state.copyWith(
-        error: e.toString(),
-        isLoading: false,
-      );
+      state = state.copyWith(error: e.toString(), isLoading: false);
     }
   }
-  
+
   Future<void> completeOnboarding() async {
     if (state.user == null) return;
-    
+
     state = state.copyWith(isLoading: true);
-    
+
     try {
       await _authRepository.completeOnboarding(state.user!.id);
-      state = state.copyWith(
-        needsOnboarding: false,
-        isLoading: false,
-      );
+      state = state.copyWith(needsOnboarding: false, isLoading: false);
     } catch (e) {
-      state = state.copyWith(
-        error: e.toString(),
-        isLoading: false,
-      );
+      state = state.copyWith(error: e.toString(), isLoading: false);
     }
   }
-  
+
   Future<void> signOut() async {
     state = state.copyWith(isLoading: true);
-    
+
     try {
       await _authRepository.signOut();
       state = const AuthState();
     } catch (e) {
-      state = state.copyWith(
-        error: e.toString(),
-        isLoading: false,
-      );
+      state = state.copyWith(error: e.toString(), isLoading: false);
     }
   }
 }

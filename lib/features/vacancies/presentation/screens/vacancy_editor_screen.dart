@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class VacancyEditorScreen extends StatelessWidget {
   final String vacancyId;
-  
+
   const VacancyEditorScreen({super.key, required this.vacancyId});
 
   @override

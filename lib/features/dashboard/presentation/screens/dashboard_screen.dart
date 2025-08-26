@@ -22,21 +22,14 @@ class DashboardScreen extends ConsumerWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              Icons.dashboard,
-              size: 80,
-              color: Colors.blue,
-            ),
+            Icon(Icons.dashboard, size: 80, color: Colors.blue),
             SizedBox(height: 16),
             Text(
               'Dashboard',
               style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
             SizedBox(height: 8),
-            Text(
-              'Welcome to Gemini HR Helper',
-              textAlign: TextAlign.center,
-            ),
+            Text('Welcome to Gemini HR Helper', textAlign: TextAlign.center),
           ],
         ),
       ),
@@ -44,15 +37,10 @@ class DashboardScreen extends ConsumerWidget {
         child: ListView(
           children: [
             const DrawerHeader(
-              decoration: BoxDecoration(
-                color: Colors.blue,
-              ),
+              decoration: BoxDecoration(color: Colors.blue),
               child: Text(
                 'Gemini HR Helper',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 24,
-                ),
+                style: TextStyle(color: Colors.white, fontSize: 24),
               ),
             ),
             ListTile(
